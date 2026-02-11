@@ -1,0 +1,110 @@
+import random
+from IPython.display import clear_output
+import time
+
+# --- CONFIGURAÇÕES INICIAIS ---
+saude = 100
+municao = 15
+passos = 0
+fase = "floresta"
+
+# --- INTRODUÇÃO ---
+clear_output()
+print("--- RE: TERMINAL INCIDENT ---")
+nome = input("Digite seu nome, Agente: ").strip().upper()
+print(f"\nAgente {nome}, sua missão é alcançar a Torre e selar a caverna das Plagas.")
+print("A floresta está infestada. Use seus recursos com sabedoria.")
+input("\nPressione ENTER para iniciar a missão...")
+
+# --- LOOP PRINCIPAL DA FLORESTA ---
+while passos < 10 and saude > 0:
+    clear_output(wait=True)
+    print(f"--- RE: TERMINAL INCIDENT - MATA FECHADA ---")
+    print(f"AGENTE: {nome} | PROGRESSO: {passos}/10 | HP: {saude} | BALAS: {municao}")
+    print("-" * 50)
+    
+    direcao = input("Para onde ir? (W, A, S, D): ").lower()
+    passos += 1
+    
+    # GERADOR DE EVENTOS (Probabilidade)
+    evento = random.randint(1, 100)
+    
+    # EVENTO: GANADO (30%)
+    if evento <= 30:
+        print("\n🚨 UM GANADO SURGE COM UM MACHADO!")
+        decisao = input("1 - Lutar / 2 - Fugir: ")
+        
+        if decisao == "1":
+            if municao > 0:
+                municao -= 1
+                if random.randint(1, 100) <= 70:
+                    print("💥 POW! Tiro certeiro. O inimigo caiu.")
+                else:
+                    print("❌ Você errou! O Ganado te acertou uma machadada!")
+                    saude -= 20
+                    passos -= 1 # Recua no progresso
+            else:
+                print("⚠️ CLICK... SEM BALAS! O Ganado te atacou enquanto você tentava recarregar!")
+                saude -= 30
+                passos -= 1
+        else: # Fuga
+            if random.randint(1, 100) <= 80:
+                print("🏃 Você conseguiu despistar o Ganado!")
+            else:
+                print("🪓 Ele foi mais rápido! Você foi atingido na fuga!")
+                saude -= 40
+            passos -= 1
+
+    # EVENTO: CÃO ZUMBI (15%)
+    elif evento <= 45:
+        print("\n🐾 UM CÃO ZUMBI PULA DOS ARBUSTOS! ELE É RÁPIDO!")
+        decisao = input("1 - Lutar / 2 - Fugir: ")
+        
+        if decisao == "1":
+            if municao > 0:
+                municao -= 1
+                if random.randint(1, 100) <= 60:
+                    print("💥 Você abateu a fera em pleno ar!")
+                else:
+                    print("❌ O cão desviou e mordeu seu braço!")
+                    saude -= 30
+                    passos -= 1
+            else:
+                print("⚠️ SEM BALAS! O cão te estraçalhou!")
+                saude -= 50
+                passos -= 1
+        else: # Fuga
+            if random.randint(1, 100) <= 50:
+                print("🏃 Você correu como nunca e escapou!")
+            else:
+                print("🐾 O cão te alcançou e te deu uma mordida feroz!")
+                saude -= 60
+            passos -= 1
+
+    # EVENTO: ERVA VERDE (15%)
+    elif evento <= 60:
+        print("\n🌿 Você encontrou uma Erva Verde entre as raízes!")
+        saude = min(100, saude + 20) # Uso do min() para não passar de 100
+        print(f"HP recuperado! Status atual: {saude}")
+
+    # EVENTO: MUNIÇÃO (15%)
+    elif evento <= 75:
+        balas_achadas = random.randint(3, 8)
+        print(f"\n🔫 Você encontrou um carregador descartado! +{balas_achadas} balas.")
+        municao += balas_achadas
+        
+    # EVENTO: CALMARIA (25%)
+    else:
+        print("\n🍃 Apenas o som dos seus passos... nada à vista.")
+
+    input("\n[Pressione ENTER para continuar...]")
+
+# --- FIM DA FASE ---
+clear_output()
+if saude > 0:
+    print(f"📢 EXCELENTE TRABALHO, AGENTE {nome}!")
+    print("🏰 Você chegou à base da Torre. O Boss final te aguarda lá dentro.")
+    print(f"Recursos restantes: HP {saude} | Munição {municao}")
+else:
+    print("💀 GAME OVER")
+    print(f"O Agente {nome} desapareceu na floresta. As Plagas venceram.")
